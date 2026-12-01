@@ -3,7 +3,11 @@ title: "A planted clique perspective on hypothesis pruning"
 collection: publications
 permalink: /publication/2022-01-01-A-planted-clique-perspective-on-hypothesis-pruning
 date: 2022-01-01
-venue: 'IEEE Robotics and Automation Letters'
-citation: ' Muyuan Lin,  Varun Murali,  Sertac Karaman, &quot;A planted clique perspective on hypothesis pruning.&quot; IEEE Robotics and Automation Letters, 2022.'
+year: 2022
+type: journal
+venue: "IEEE Robotics and Automation Letters"
+venue_short: "RA-L"
+authors: "Muyuan Lin, Varun Murali, Sertac Karaman"
+redirect_from:
+  - /publication/2022-01-01-a-planted-clique-perspective-on-hypothesis-pruning
 ---
-Use [Google Scholar](https://scholar.google.com/scholar?q=A+planted+clique+perspective+on+hypothesis+pruning){:target="_blank"} for full citation

@@ -1,0 +1,55 @@
+# Everything shown in the home page hero, research cards and timeline.
+# Edit freely — no code changes needed.
+
+name: "Varun Murali"
+role: "Assistant Professor"
+department: "Electrical & Computer Engineering"
+institution: "Texas A&M University"
+location: "College Station, TX"
+email: "mvarun@tamu.edu"
+tagline: "I build perception and planning algorithms that let robots understand open-ended tasks and carry them out in the real, unstructured world."
+photo: "/images/profile.webp"
+photo_fallback: "/images/profile.png"
+
+links:
+  - { label: "Google Scholar", icon: scholar, url: "https://scholar.google.com/citations?user=zvBNFb0AAAAJ" }
+  - { label: "GitHub",         icon: github,  url: "https://github.com/varunmurali1" }
+  - { label: "LinkedIn",       icon: linkedin, url: "https://www.linkedin.com/in/varunmurali1" }
+  - { label: "ORCID",          icon: orcid,   url: "https://orcid.org/0000-0001-8522-3569" }
+
+nav:
+  - { title: "About",        url: "/" }
+  - { title: "Publications", url: "/publications/" }
+  - { title: "CV",           url: "/cv/" }
+
+research:
+  - title: "Semantic mapping"
+    icon: map
+    text: "Hierarchical, language-grounded scene representations, including Gaussian splatting and NeRFs, that robots can build online and reason over."
+  - title: "Perception-aware planning"
+    icon: route
+    text: "Planning that accounts for what the robot will see, enabling fast, agile flight and robust localization in challenging environments."
+  - title: "Language & tasking"
+    icon: chat
+    text: "Using foundation models to turn incomplete natural-language instructions into missions for air-ground robot teams."
+  - title: "Field robotics"
+    icon: leaf
+    text: "Deploying autonomy where it matters: large-scale exploration, precision agriculture and size-, weight- and power-constrained platforms."
+
+# Most recent first. "when" is free text.
+timeline:
+  - when: "Now"
+    title: "Assistant Professor"
+    org: "Texas A&M University, ECE"
+  - when: "Postdoc"
+    title: "Postdoctoral Researcher"
+    org: "GRASP Lab, University of Pennsylvania (with Vijay Kumar)"
+  - when: "2023"
+    title: "Ph.D., Aeronautics & Astronautics"
+    org: "MIT (advised by Sertac Karaman)"
+  - when: "2016–17"
+    title: "Computer Scientist"
+    org: "SRI International, Computer Vision Technology"
+  - when: "2016"
+    title: "M.S. Computer Science · M.S. Electrical & Computer Engineering"
+    org: ""

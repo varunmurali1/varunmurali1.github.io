@@ -1,0 +1,73 @@
+---
+title: Publications
+permalink: /publications/
+layout: default
+description: "Publications by Varun Murali on robot perception, semantic mapping, perception-aware planning and language-driven robot tasking."
+---
+{%- assign pubs = site.publications | sort: "year" | reverse -%}
+{%- assign by_year = pubs | group_by: "year" -%}
+{%- assign first_year = site.publications | map: "year" | sort | first -%}
+{%- assign last_year = site.publications | map: "year" | sort | last -%}
+{%- assign max = 1 -%}
+{%- for g in by_year -%}{%- if g.size > max -%}{%- assign max = g.size -%}{%- endif -%}{%- endfor -%}
+{%- assign types = "conference,journal,preprint,patent,thesis,other" | split: "," -%}
+
+<div class="wrap page">
+  <header class="page-head">
+    <h1>Publications</h1>
+    <p class="lede">{{ site.publications | size }} papers, patents and preprints, {{ first_year }}–{{ last_year }}. Automatically synced from
+      <a href="{{ site.data.profile.links[0].url }}" rel="noopener">Google Scholar</a>.</p>
+  </header>
+
+  <figure class="year-chart" aria-label="Publications per year">
+    <div class="bars">
+      {%- for y in (first_year..last_year) -%}
+        {%- assign ys = y | append: "" -%}
+        {%- assign g = by_year | where: "name", ys | first -%}
+        {%- assign n = g.size | default: 0 -%}
+        <button class="bar" type="button" data-year="{{ y }}" style="--h: {{ n | times: 100.0 | divided_by: max }}%"
+          aria-label="{{ y }}: {{ n }} publication{% if n != 1 %}s{% endif %}"{% if n == 0 %} disabled{% endif %}>
+          <span class="stack">
+          {%- for t in types -%}
+            {%- assign c = g.items | where: "type", t | size -%}
+            {%- if c > 0 -%}<span class="seg t-{{ t }}" style="flex: {{ c }}"></span>{%- endif -%}
+          {%- endfor -%}
+          </span>
+          <span class="n">{% if n > 0 %}{{ n }}{% endif %}</span>
+          <span class="y">{{ y | slice: 2, 2 }}</span>
+        </button>
+      {%- endfor -%}
+    </div>
+    <figcaption class="legend">
+      <span><i class="t-conference"></i>Conference</span>
+      <span><i class="t-journal"></i>Journal</span>
+      <span><i class="t-preprint"></i>Preprint</span>
+      <span><i class="t-patent"></i>Patent / thesis</span>
+    </figcaption>
+  </figure>
+
+  <div class="filters" role="search">
+    <label class="search">
+      {% include icon.html name="search" %}
+      <input id="pub-search" type="search" placeholder="Search titles, authors, venues…" autocomplete="off" aria-label="Search publications">
+    </label>
+    <div class="chips" role="group" aria-label="Filter by type">
+      <button class="chip is-on" type="button" data-filter="all">All</button>
+      <button class="chip" type="button" data-filter="conference">Conference</button>
+      <button class="chip" type="button" data-filter="journal">Journal</button>
+      <button class="chip" type="button" data-filter="preprint">Preprint</button>
+      <button class="chip" type="button" data-filter="patent thesis other">Other</button>
+    </div>
+  </div>
+  <p class="result-count" id="pub-count" aria-live="polite"></p>
+
+  {% for g in by_year %}
+  <section class="year-group" data-year="{{ g.name }}">
+    <h2 class="year-label" id="y{{ g.name }}">{{ g.name }}</h2>
+    <div class="pub-list">
+      {% for p in g.items %}{% include pub-item.html pub=p %}{% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  <p class="empty" id="pub-empty" hidden>No publications match. <button class="link-btn" type="button" id="pub-reset">Clear filters</button></p>
+</div>

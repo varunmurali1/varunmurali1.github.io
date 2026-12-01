@@ -1,36 +1,40 @@
 ---
-layout: archive
-title: "CV"
+title: "Curriculum Vitae"
 permalink: /cv/
-author_profile: true
 redirect_from:
   - /resume
 ---
 
-{% include base_path %}
+## Academic appointments
 
-Education
-======
-* Ph.D in Aeronautical and Astronautical Engineering, 2023
-* M.S. in Computer Science with a specialization in Perception, 2016
-* M.S. in Electrical and Computer Engineering, 2016
-* BEng (Hons.) in Electronics and Communications Engineering with a year in Industry, 2013
+- **Assistant Professor**, Electrical & Computer Engineering, Texas A&M University, College Station, TX
+- **Postdoctoral Researcher**, GRASP Laboratory, University of Pennsylvania (with Prof. Vijay Kumar)
 
-Work experience
-======
-* Computer Scientist, SRI Computer Vision Technology Group, Princeton Junction, USA, Sep 2016 – Aug 2017
-* Student Research Associate, SRI Computer Vision Technology Group, Princeton Junction, USA, May 2016 – Aug 2016  
-* Professional Intern, BMW AG, Munich, Germany, July 2014 – Aug 2014
-* Undergraduate Engineer, Dynamic Load Monitoring, Southampton, UK, Aug 2011 – Jul 2012
+## Education
 
-Publications
-======
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Workshop Organization
-======
-* Novel Approaches for Precision Agriculture and Forestry with Autonomous Robots, ICRA 2025
-* Perception and Control for fast and agile Super-Vehicles, RSS 2020
-* Perception and Control for fast and agile Super-Vehicles, RSS 2019
+- **Ph.D.**, Aeronautical and Astronautical Engineering, Massachusetts Institute of Technology, 2023
+- **M.S.**, Computer Science (specialization in Perception), 2016
+- **M.S.**, Electrical and Computer Engineering, 2016
+- **B.Eng. (Hons.)**, Electronics and Communications Engineering with a year in industry, 2013
+
+## Industry experience
+
+- **Computer Scientist**, SRI Computer Vision Technology Group, Princeton Junction, NJ · Sep 2016 – Aug 2017
+- **Student Research Associate**, SRI Computer Vision Technology Group, Princeton Junction, NJ · May 2016 – Aug 2016
+- **Professional Intern**, BMW AG, Munich, Germany · Jul 2014 – Aug 2014
+- **Undergraduate Engineer**, Dynamic Load Monitoring, Southampton, UK · Aug 2011 – Jul 2012
+
+## Workshop organization
+
+- Novel Approaches for Precision Agriculture and Forestry with Autonomous Robots, ICRA 2025
+- Perception and Control for Fast and Agile Super-Vehicles, RSS 2020
+- Perception and Control for Fast and Agile Super-Vehicles, RSS 2019
+
+## Publications
+
+<ol class="cv-pubs" reversed>
+{%- assign pubs = site.publications | sort: "year" | reverse -%}
+{%- for p in pubs %}
+  <li>{{ p.authors | replace: site.data.profile.name, '<strong>Varun Murali</strong>' }}. <a href="{{ p.url | relative_url }}">{{ p.title }}</a>. <em>{{ p.venue }}</em>, {{ p.year }}.</li>
+{%- endfor %}
+</ol>

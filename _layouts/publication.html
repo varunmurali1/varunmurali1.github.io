@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{%- assign me = site.data.profile.name -%}
+{%- assign me_html = '<strong class="me">' | append: me | append: '</strong>' -%}
+{%- capture cite -%}{{ page.authors }}. "{{ page.title }}." {{ page.venue }}, {{ page.year }}.{%- endcapture -%}
+<div class="wrap page pub-page">
+  <a class="back" href="{{ '/publications/' | relative_url }}">← All publications</a>
+  <header class="page-head">
+    <p class="eyebrow"><span class="tag t-{{ page.type }}">{{ page.type }}</span> {{ page.venue_short }} {{ page.year }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="pub-authors">{{ page.authors | replace: me, me_html }}</p>
+    <p class="pub-venue">{{ page.venue }}, {{ page.year }}</p>
+  </header>
+  {% if page.image %}<img class="pub-hero" src="{{ page.image | relative_url }}" alt="">{% endif %}
+  <p class="pub-links">
+    {% if page.arxiv %}
+      <a class="btn" href="https://arxiv.org/abs/{{ page.arxiv }}" rel="noopener">{% include icon.html name="doc" %}arXiv</a>
+      <a class="btn" href="https://arxiv.org/pdf/{{ page.arxiv }}" rel="noopener">{% include icon.html name="pdf" %}PDF</a>
+    {% endif %}
+    {% if page.paperurl and page.paperurl contains 'arxiv.org' %}{% elsif page.paperurl %}
+      <a class="btn" href="{{ page.paperurl }}" rel="noopener">{% include icon.html name="link" %}Paper</a>
+    {% endif %}
+    <a class="btn" href="https://scholar.google.com/scholar?q={{ page.title | url_encode }}" rel="noopener">{% include icon.html name="scholar" %}Google Scholar</a>
+  </p>
+  {% if content != "" %}<div class="prose">{{ content }}</div>{% endif %}
+  <h2 class="cite-head">Citation</h2>
+  <div class="cite-box">
+    <p>{{ cite }}</p>
+    <button class="chip" type="button" data-cite="{{ cite | strip | escape }}">{% include icon.html name="quote" %}<span>Copy</span></button>
+  </div>
+</div>

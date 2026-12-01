@@ -1,0 +1,82 @@
+---
+layout: default
+---
+{%- assign prof = site.data.profile -%}
+{%- assign pubs = site.publications | sort: "year" | reverse -%}
+{%- assign conf = site.publications | where: "type", "conference" | size -%}
+{%- assign jour = site.publications | where: "type", "journal" | size -%}
+{%- assign first_year = site.publications | map: "year" | sort | first -%}
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <picture class="hero-photo">
+      <source srcset="{{ prof.photo | relative_url }}" type="image/webp">
+      <img src="{{ prof.photo_fallback | relative_url }}" alt="Portrait of {{ prof.name }}" width="640" height="640">
+    </picture>
+    <div class="hero-text">
+      <p class="eyebrow">{{ prof.role }} · {{ prof.department }}</p>
+      <h1>{{ prof.name }}</h1>
+      <p class="hero-org">{{ prof.institution }}<span class="dot">·</span>{% include icon.html name="pin" %}{{ prof.location }}</p>
+      <p class="hero-tagline">{{ prof.tagline }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:{{ prof.email }}">{% include icon.html name="mail" %}{{ prof.email }}</a>
+        <a class="btn" href="{{ '/publications/' | relative_url }}">Publications {% include icon.html name="arrow" %}</a>
+      </div>
+      <ul class="social">
+        {% for l in prof.links %}
+          <li><a href="{{ l.url }}" rel="noopener" title="{{ l.label }}">{% include icon.html name=l.icon %}<span>{{ l.label }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap stats" aria-label="At a glance">
+  <div class="stat"><strong>{{ site.publications | size }}</strong><span>publications</span></div>
+  <div class="stat"><strong>{{ conf | plus: jour }}</strong><span>peer-reviewed papers</span></div>
+  <div class="stat"><strong>{{ site.time | date: '%Y' | minus: first_year }}+</strong><span>years in robotics research</span></div>
+</section>
+
+<section class="wrap section about">
+  <h2 class="section-title">About</h2>
+  <div class="prose">{{ content }}</div>
+</section>
+
+<section class="wrap section">
+  <h2 class="section-title">Research areas</h2>
+  <div class="cards">
+    {% for r in prof.research %}
+    <div class="card reveal">
+      <div class="card-icon">{% include icon.html name=r.icon %}</div>
+      <h3>{{ r.title }}</h3>
+      <p>{{ r.text }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap section split">
+  <div>
+    <div class="section-head">
+      <h2 class="section-title">Recent publications</h2>
+      <a class="more" href="{{ '/publications/' | relative_url }}">All {{ site.publications | size }} {% include icon.html name="arrow" %}</a>
+    </div>
+    <div class="pub-list">
+      {% for p in pubs limit: 5 %}{% include pub-item.html pub=p compact=true %}{% endfor %}
+    </div>
+  </div>
+  <aside>
+    <h2 class="section-title">Path</h2>
+    <ol class="timeline">
+      {% for t in prof.timeline %}
+      <li class="reveal">
+        <span class="when">{{ t.when }}</span>
+        <strong>{{ t.title }}</strong>
+        {% if t.org != "" %}<span class="org">{{ t.org }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    <a class="btn btn-block" href="{{ '/cv/' | relative_url }}">{% include icon.html name="doc" %}Full CV</a>
+  </aside>
+</section>

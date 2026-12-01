@@ -3,7 +3,12 @@ title: "Flightgoggles: Photorealistic sensor simulation for perception-driven ro
 collection: publications
 permalink: /publication/2019-01-01-Flightgoggles-Photorealistic-sensor-simulation-for-perception-driven-robotics-using-photogrammetry-and-virtual-reality
 date: 2019-01-01
-venue: 'arXiv preprint arXiv:1905.11377'
-citation: ' Winter Guerra,  Ezra Tal,  Varun Murali,  Gilhyun Ryou,  Sertac Karaman, &quot;Flightgoggles: Photorealistic sensor simulation for perception-driven robotics using photogrammetry and virtual reality.&quot; arXiv preprint arXiv:1905.11377, 2019.'
+year: 2019
+type: preprint
+venue: "arXiv preprint arXiv:1905.11377"
+venue_short: "arXiv"
+authors: "Winter Guerra, Ezra Tal, Varun Murali, Gilhyun Ryou, Sertac Karaman"
+arxiv: "1905.11377"
+redirect_from:
+  - /publication/2019-01-01-flightgoggles-photorealistic-sensor-simulation-for-perception-driven-robotics-using-photogrammetry-and-virtual-reality
 ---
-Use [Google Scholar](https://scholar.google.com/scholar?q=Flightgoggles:+Photorealistic+sensor+simulation+for+perception+driven+robotics+using+photogrammetry+and+virtual+reality){:target="_blank"} for full citation
