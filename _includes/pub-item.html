@@ -7,12 +7,12 @@
   {%- if p.image -%}
     <img class="pub-thumb" src="{{ p.image | relative_url }}" alt="" loading="lazy">
   {%- else -%}
-    <div class="pub-badge t-{{ p.type }}" aria-hidden="true"><span>{{ p.venue_short }}</span><small>{{ p.year }}</small></div>
+    <div class="pub-badge t-{{ p.type }}" aria-hidden="true"><span{% if p.venue_short.size > 6 %} class="long"{% endif %}>{{ p.venue_short }}</span><small>{{ p.year }}</small></div>
   {%- endif -%}
   <div class="pub-body">
     <h3 class="pub-title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
     <p class="pub-authors">{{ p.authors | replace: me, me_html }}</p>
-    <p class="pub-venue"><span class="tag t-{{ p.type }}">{{ p.type }}</span> {{ p.venue }}{% if include.compact %} · {{ p.year }}{% endif %}</p>
+    <p class="pub-venue"><span class="tag t-{{ p.type }}">{{ p.type }}</span> {{ p.venue }}{% if include.compact %} · {{ p.year }}{% endif %} {% include acceptance.html pub=p %}</p>
     {%- unless include.compact %}
     <p class="pub-links">
       {%- if p.arxiv %}

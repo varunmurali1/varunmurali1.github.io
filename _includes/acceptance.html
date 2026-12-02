@@ -1,0 +1,16 @@
+{%- comment -%} Usage: include acceptance.html pub=p [style="pill"|"text"] {%- endcomment -%}
+{%- assign ar = nil -%}
+{%- assign yk = include.pub.year | plus: 0 -%}
+{%- if include.pub.venue_short and site.data.acceptance[include.pub.venue_short] -%}
+  {%- assign ar = site.data.acceptance[include.pub.venue_short][yk] -%}
+{%- endif -%}
+{%- if ar -%}
+  {%- capture counts -%}{% if ar.accepted %}{{ ar.accepted }} of {{ ar.submitted }} submissions accepted{% else %}Reported acceptance rate{% endif %}{%- endcapture -%}
+  {%- if include.style == "text" -%}
+    <span class="ar-text">Acceptance rate: <strong>{{ ar.rate }}%</strong>{% if ar.accepted %} ({{ ar.accepted }} / {{ ar.submitted }}){% endif %} · <a href="{{ ar.source }}" rel="noopener">source</a></span>
+  {%- elsif include.style == "cv" -%}
+    {{ " " }}(acceptance rate {{ ar.rate | round }}%)
+  {%- else -%}
+    <a class="ar-pill" href="{{ ar.source }}" rel="noopener" title="{{ counts }} · click for source">{{ ar.rate | round }}% acceptance</a>
+  {%- endif -%}
+{%- endif -%}

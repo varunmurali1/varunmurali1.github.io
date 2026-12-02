@@ -1,0 +1,22 @@
+# Publicly reported acceptance rates, keyed by a paper's `venue_short` and `year`.
+# Shown on publication cards, paper pages and the CV. Kept separate from
+# _publications/ so the Google Scholar sync never overwrites it.
+# Only add a rate with a public source; leave venues without one out.
+#   rate: percent shown on the site; accepted/submitted: optional counts.
+
+ICRA:
+  2020: { rate: 44.0, accepted: 1277, submitted: 2902, source: "https://csconfstats.xoveexu.com/conferences/icra/2020/" }
+  2021: { rate: 43.6, accepted: 1690, submitted: 3877, source: "https://github.com/ccfddl/ccf-deadlines/pull/2568" }
+  2025: { rate: 37.8, accepted: 1606, submitted: 4250, source: "https://2025.ieee-icra.org/announcements/icra-2025-highlight-statistics/" }
+
+IROS:
+  2016: { rate: 48.4, accepted: 832, submitted: 1719, source: "https://csconfstats.xoveexu.com/conferences/iros/" }
+  2020: { rate: 47.0, accepted: 1408, submitted: 2996, source: "https://portal.core.edu.au/core/media/2023/conference_submission/Data_Higherrank_2177.pdf" }
+  2024: { rate: 47, source: "https://www.sdxcentral.com/press-releases/seven-papers-from-mitsubishi-electrics-researchers-accepted-at-iros2024/" }
+  2026: { rate: 36, source: "https://engineering.purdue.edu/IE/news/2026/she-iros-mars-lab" }
+
+ACC:
+  2019: { rate: 64.1, accepted: 948, submitted: 1478, source: "https://www.confident-conference.org/index.php/ACC_2019" }
+
+CoRL:
+  2026: { rate: 32.8, accepted: 687, submitted: 2094, source: "https://digg.com/ai/ozl3pl3c" }

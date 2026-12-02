@@ -11,13 +11,18 @@ so re-running the sync updates existing entries instead of creating duplicates:
   redirects, so old links keep working.
 
     python scripts/sync_scholar.py --author-id zvBNFb0AAAAJ   # fetch + merge
+    python scripts/sync_scholar.py --bibtex citations.bib     # merge a Scholar BibTeX export
     python scripts/sync_scholar.py --offline                  # tidy existing files only
+
+Scholar often blocks automated requests; the BibTeX export (profile -> select
+all -> Export -> BibTeX) is the reliable fallback.
 """
 import argparse
 import glob
 import html
 import os
 import re
+import time
 
 import yaml
 
@@ -171,6 +176,51 @@ def from_scholar(pub):
     }
 
 
+def bib_name(name):
+    """'Pappas, George J' -> 'George J Pappas'."""
+    name = re.sub(r"[{}]", "", name).strip()
+    if "," in name:
+        last, first = [x.strip() for x in name.split(",", 1)]
+        name = f"{first} {last}"
+    return re.sub(r"\s+", " ", name)
+
+
+def bib_title(t):
+    return re.sub(r"\s+", " ", re.sub(r"[{}]", "", t)).strip()
+
+
+def from_bibtex(path):
+    import bibtexparser
+    from bibtexparser.bparser import BibTexParser
+    parser = BibTexParser(common_strings=True)
+    with open(path, encoding="utf-8") as f:
+        db = bibtexparser.load(f, parser=parser)
+    out = []
+    for e in db.entries:
+        year = int(re.sub(r"\D", "", e.get("year", "")) or 1900)
+        venue = e.get("booktitle") or e.get("journal") or e.get("note") or e.get("school") or ""
+        if e.get("ENTRYTYPE") == "phdthesis":
+            venue = venue or "PhD Thesis"
+        venue = clean_venue(bib_title(venue), year)
+        url = e.get("url")
+        out.append({
+            "path": None,
+            "title": bib_title(e.get("title", "Untitled")),
+            "year": year,
+            "venue": venue,
+            "authors": [bib_name(a) for a in re.split(r"\s+and\s+", e.get("author", "")) if a.strip()],
+            "type": classify(venue),
+            "arxiv": arxiv_id(venue, url, e.get("eprint") and f"arXiv:{e['eprint']}"),
+            "paperurl": url,
+            "permalink": None,
+            "redirect_from": [],
+            "featured": None,
+            "image": None,
+            "body": "",
+        })
+    return out
+
+
 def better(a, b):
     """True if record a should supply venue/year over record b."""
     return (TYPE_RANK.get(a["type"], 0), a["year"]) > (TYPE_RANK.get(b["type"], 0), b["year"])
@@ -244,19 +294,41 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--author-id", help="Google Scholar user ID")
     ap.add_argument("--output", default="_publications", help="Output directory")
+    ap.add_argument("--bibtex", help="Merge entries from a BibTeX file (e.g. a Scholar export) instead of fetching")
     ap.add_argument("--offline", action="store_true", help="Only normalise / de-duplicate existing files")
     args = ap.parse_args()
-    if not args.offline and not args.author_id:
-        ap.error("--author-id is required unless --offline is given")
+    if not (args.offline or args.author_id or args.bibtex):
+        ap.error("give --author-id, --bibtex or --offline")
 
     os.makedirs(args.output, exist_ok=True)
     records = load_existing(args.output)
 
-    if not args.offline:
+    if args.bibtex:
+        bib = from_bibtex(args.bibtex)
+        print(f"{args.bibtex}: {len(bib)} entries")
+        records += bib
+    elif not args.offline:
         from scholarly import scholarly
         author = scholarly.fill(scholarly.search_author_id(args.author_id), sections=["publications"])
-        for pub in author.get("publications", []):
-            records.append(from_scholar(scholarly.fill(pub)))
+        pubs = author.get("publications", [])
+        print(f"Scholar profile lists {len(pubs)} publications")
+        failed, streak = 0, 0
+        for i, pub in enumerate(pubs):
+            filled = None
+            if streak < 3:  # Scholar blocks detail pages in bursts; stop asking once it does
+                try:
+                    filled = scholarly.fill(pub)
+                    streak = 0
+                except Exception:
+                    streak += 1
+                time.sleep(2)
+            if filled is None:
+                failed += 1
+                filled = pub  # profile-list data: title, year, venue (no authors)
+            print(f"[{i + 1}/{len(pubs)}] {'ok  ' if filled is not pub else 'list'} {filled['bib'].get('title', '')[:70]}", flush=True)
+            records.append(from_scholar(filled))
+        if failed:
+            print(f"warning: {failed} detail pages unavailable; used profile summary for those")
 
     groups = {}
     for r in records:

@@ -1,0 +1,95 @@
+---
+layout: default
+---
+{%- assign R = site.data.research -%}
+{%- assign t = R.thrusts | where: "id", page.thrust | first -%}
+{%- assign idx = t.n | minus: 1 -%}
+{%- assign prev_i = idx | minus: 1 -%}
+{%- assign next_i = idx | plus: 1 -%}
+<div class="wrap page thrust-page t-{{ t.color }}">
+  <a class="back" href="{{ '/research/' | relative_url }}">← {{ R.group.short }} research</a>
+
+  <header class="page-head thrust-head">
+    <p class="eyebrow thrust-eyebrow">Thrust {{ t.n }} · {{ t.mode }}</p>
+    <h1>{{ t.title }}</h1>
+    <p class="lede">{{ t.question }}</p>
+  </header>
+
+  <div class="thrust-layout">
+    <aside class="thrust-side">
+      <div class="side-card">
+        <p>{{ t.summary }}</p>
+        <ul>{% for b in t.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+        <div class="feeds">
+          <span class="pl-k">Feeds the planner</span>
+          <strong>{{ t.feeds }}</strong>
+          <span>{{ t.feeds_text }}</span>
+        </div>
+      </div>
+      <nav class="side-nav" aria-label="On this page">
+        <span class="pl-k">On this page</span>
+        {% for p in t.projects %}<a href="#{{ p.title | slugify }}">{{ p.title }}</a>{% endfor %}
+      </nav>
+      <nav class="thrust-switch" aria-label="Thrusts">
+        {% for x in R.thrusts %}
+          <a class="chip t-{{ x.color }}{% if x.id == t.id %} is-cur{% endif %}" href="{{ '/research/' | append: x.id | append: '/' | relative_url }}"{% if x.id == t.id %} aria-current="page"{% endif %}>{{ x.n }} · {{ x.title }}</a>
+        {% endfor %}
+      </nav>
+    </aside>
+
+    <div class="projects">
+      {% for p in t.projects %}
+      <section class="project" id="{{ p.title | slugify }}">
+        <h2>{{ p.title }}</h2>
+        <p class="project-q">{{ p.question }}</p>
+        <p>{{ p.text }}</p>
+        {% if p.bullets %}<ul class="project-bullets">{% for b in p.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+
+        {% if p.figures %}
+        <div class="figs figs-{{ p.figures | size }}">
+          {% for f in p.figures %}{% include figure.html src=f.src caption=f.caption pixelated=f.pixelated %}{% endfor %}
+        </div>
+        {% endif %}
+
+        {% if p.steps %}
+        <ol class="steps">
+          {% for s in p.steps %}
+          <li>
+            <button class="fig-zoom" type="button" data-zoom="{{ s.src | relative_url }}" aria-label="Enlarge: {{ s.title }}"><img src="{{ s.src | relative_url }}" alt="{{ s.title }}" loading="lazy"{% if s.pixelated %} class="px"{% endif %}></button>
+            <strong>{{ s.title }}</strong><span>{{ s.text }}</span>
+          </li>
+          {% endfor %}
+        </ol>
+        {% endif %}
+
+        {% if p.grid %}
+        <div class="figs figs-grid">
+          {% for f in p.grid %}{% include figure.html src=f.src caption=f.caption %}{% endfor %}
+        </div>
+        {% endif %}
+
+        {% if p.refs %}
+        <ul class="refs">
+          {% for r in p.refs %}
+          <li><span>{{ r.text }}</span>{% if r.arxiv %} <a class="chip" href="https://arxiv.org/abs/{{ r.arxiv }}" rel="noopener">{% include icon.html name="doc" %}arXiv:{{ r.arxiv }}</a>{% endif %}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Other thrusts">
+    {% if prev_i >= 0 %}{% assign pt = R.thrusts[prev_i] %}
+      <a class="pager-link" href="{{ '/research/' | append: pt.id | append: '/' | relative_url }}"><span>← Thrust {{ pt.n }}</span><strong>{{ pt.title }}</strong></a>
+    {% else %}<span></span>{% endif %}
+    {% assign nt = R.thrusts[next_i] %}
+    {% if nt %}
+      <a class="pager-link next" href="{{ '/research/' | append: nt.id | append: '/' | relative_url }}"><span>Thrust {{ nt.n }} →</span><strong>{{ nt.title }}</strong></a>
+    {% else %}
+      <a class="pager-link next" href="{{ '/research/' | relative_url }}"><span>Overview →</span><strong>How the thrusts fit together</strong></a>
+    {% endif %}
+  </nav>
+</div>
+{% include lightbox.html %}

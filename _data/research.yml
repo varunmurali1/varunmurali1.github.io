@@ -1,0 +1,142 @@
+# FAST group research pages (/research/ and one page per thrust).
+# Edit text, figures and references here; layouts pick everything up.
+
+group:
+  short: "FAST"
+  name: "Foundations of Autonomous Systems Technology"
+  pi: "Varun Murali"
+  headline: "Active information gathering in the era of foundation models"
+  agenda: "Context-aware autonomy"
+  intro: >-
+    Foundation models give robots broad, common-sense knowledge, but on their own they
+    don't know what is in front of the robot, what matters for the task, or which rules
+    must never be broken. The FAST group at Texas A&M develops the perception, mapping
+    and planning tools that close this gap. Robots learn constraints from past deployments,
+    actively gather the context a task needs, and hand the foundation model only minimal,
+    validated information, while safety-critical reasoning goes to verifiable tools.
+
+thrusts:
+  - id: learn-from-experience
+    n: 1
+    mode: "Offline"
+    color: preprint
+    title: "Learn from experience"
+    question: "What can we learn from past deployments?"
+    summary: >-
+      Robots and their operators generate large amounts of unlabeled sensor data. We mine
+      it for the implicit rules behind good behavior, both embodiment-specific kinematic
+      limits and social or "common-sense" preferences, and turn them into formal constraints
+      a planner can check.
+    bullets:
+      - "Unlabeled data from sensors operating in the world"
+      - "Modeling “common sense” and preference constraints"
+    feeds: "Constraints"
+    feeds_text: "Signal temporal logic (STL) rules mined from demonstrations become hard constraints on the plan."
+    projects:
+      - title: "Demonstrations alone reveal operator rules"
+        question: "Given only positive teleoperation or driving demonstrations, can an agent extract the rules and preferences the operator was following?"
+        text: >-
+          From expert demonstrations alone, we recover interpretable spatio-temporal
+          formulas that capture how a robot should move: how gently to take a turn,
+          how much clearance to keep from pedestrians in a crowd, and how fast to go
+          when space is tight. Each learned clause can be checked against new data.
+        figures:
+          - { src: "/images/research/rules-turn.webp", caption: "Embodiment-specific kinematic constraints: staying gentle through a turn." }
+          - { src: "/images/research/rules-crowd.webp", caption: "Social preferences in the context of crowds." }
+      - title: "Learned rules feed deployment and testing"
+        question: "How do mined rules make future deployments safer?"
+        text: >-
+          Learned constraints carry forward to future deployments for continual learning.
+          They also give us a way to probe black-box autonomy stacks, finding the situations
+          where a system is likely to break a rule. This supports automated testing and
+          evaluation, an effort motivated by DARPA ASIMOV.
+        bullets:
+          - "Learning constraints for future deployments (continual learning)"
+          - "Identifying potential failure modes of black-box systems for automated test and evaluation"
+        refs:
+          - { text: "Nukapotula, Murali, Shakkottai et al., “EvoPlan: Evolutionary Neuro-Symbolic Robot Planning with Spatio-Temporal Guarantees,” CoRL 2026 (to appear).", arxiv: "2607.06724" }
+          - { text: "Diller, Murali, Kumar, Basharat et al., “REBAR: Reference Ethical Benchmark for Autonomy Readiness,” under review, Springer special issue on ethical AI.", arxiv: "2605.18423" }
+
+  - id: acquire-context
+    n: 2
+    mode: "Online"
+    color: journal
+    title: "Acquire context"
+    question: "Given incomplete information, what should I map, what should I communicate, and should I actively change the state of the world?"
+    summary: >-
+      Robots rarely start with the information a task needs. We develop active perception
+      methods that reason over task- and risk-relevant hypotheses, deciding where to go,
+      where to look and what to move in order to resolve uncertainty, and that scale from
+      a single room to kilometers of terrain and teams of air and ground robots.
+    bullets:
+      - "Active perception over task- and risk-relevant hypotheses"
+      - "Language-embedded maps as the robot's working memory"
+    feeds: "Objective"
+    feeds_text: "The planner's reward is scored over a belief on a language-embedded map."
+    projects:
+      - title: "Robots choose where to look and what to move"
+        question: "Given an incomplete map, where should a robot go to acquire relevant information, and when should it manipulate objects to reveal occluded ones?"
+        text: >-
+          For underspecified natural-language tasks, the robot keeps a working hypothesis:
+          a symbolic account of the task, the entities it has found and the uncertainties
+          that remain. Hypotheses are grounded in a language-embedded map, and the policy
+          chooses between navigation, inspection and manipulation to resolve them while
+          making progress toward the goal.
+        figures:
+          - { src: "/images/research/active-uncertainty.webp", caption: "Hypothesis grounding and active information gathering on a legged robot." }
+        refs:
+          - { text: "Ravichandran, Diller, Cladera, Murali et al., “Actively Resolving Contextual Uncertainty for Underspecified Tasks in Natural Language,” ISRR 2026 (to appear).", arxiv: "2609.30428" }
+      - title: "Plans update as new objects are discovered"
+        question: "When new objects appear in the environment, how should the rest of the plan change?"
+        text: >-
+          In find-inspect-report missions, discoveries change what the robot should do next.
+          Our neuro-symbolic planner revises the remaining plan online as new objects enter
+          the map, while keeping its spatio-temporal guarantees.
+        figures:
+          - { src: "/images/research/evoplan-replan.webp", caption: "Jackal survey in a warehouse: find, inspect and report." }
+        refs:
+          - { text: "Nukapotula, Murali, Shakkottai et al., “EvoPlan,” CoRL 2026 (to appear).", arxiv: "2607.06724" }
+      - title: "Aerial maps give ground robots a compact prior"
+        question: "Can aerial data serve as a prior, shared in compressed form with ground robots for detailed inspection?"
+        text: >-
+          Air-ground teams split the work. An aerial robot builds a broad semantic map,
+          and a compact version of it guides heterogeneous ground robots to the places
+          that need a closer look.
+        figures:
+          - { src: "/images/research/spine-ht.webp", caption: "Heterogeneous robot collaboration in unstructured environments with grounded generative intelligence." }
+        refs:
+          - { text: "Ravichandran, Cladera, Prabhu, Murali et al., “SPINE-HT: Heterogeneous Robot Collaboration in Unstructured Environments with Grounded Generative Intelligence,” IROS 2026.", arxiv: "2510.26915" }
+          - { text: "Cladera, Ravichandran, Hughes, Murali et al., “Air-Ground Collaboration for Language-Specified Missions in Unknown Environments,” IEEE Transactions on Field Robotics, vol. 2, 2025.", arxiv: "2505.09108" }
+
+  - id: curate-context
+    n: 3
+    mode: "Online"
+    color: conference
+    title: "Curate context"
+    question: "How does the planner extract minimal and correct information from the map?"
+    summary: >-
+      More context isn't always better: it costs power, bandwidth and attention, and it
+      gives a foundation model more room to go wrong. We expose only minimal, validated
+      context to the model and delegate safety-critical reasoning to verifiable tools.
+      That starts with how the map is built: a sparse semantic layer for the planner,
+      and a dense geometric layer for safe motion.
+    bullets:
+      - "Expose minimal, validated context to the foundation model"
+      - "Delegate safety-critical reasoning to verifiable tools"
+    feeds: "Plan"
+    feeds_text: "The planner queries the map for only what it needs; the robot executes the first step, then replans."
+    projects:
+      - title: "A hierarchical map separates what to plan over from what to avoid"
+        question: "Can one map give the planner a small, task-relevant view while still keeping the robot safe?"
+        text: >-
+          ATLAS Navigator builds a hierarchical map on language-embedded Gaussian splatting
+          as the robot explores. Sparse semantic structure gives the planner a compact view
+          it can reason over online, while a dense geometric layer handles collision-free
+          navigation. Because the map stays rich, it generalizes when a task is clarified
+          or re-specified. Running with vision-only sensing on a ground robot, it covered
+          more than 2 km and 47,000 m² of cluttered indoor and outdoor terrain, reaching
+          about 59% of the shortest-path optimum.
+        figures:
+          - { src: "/images/research/atlas-navigator.webp", caption: "ATLAS Navigator: active, task-driven, language-embedded Gaussian splatting." }
+        refs:
+          - { text: "Ong, Tao, Murali, Spasojevic, Kumar, Chaudhari, “ATLAS Navigator: Active Task-driven Language-embedded Gaussian Splatting,” IEEE Transactions on Field Robotics, 2026.", arxiv: "2502.20386" }

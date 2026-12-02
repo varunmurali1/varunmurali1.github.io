@@ -19,6 +19,8 @@ description: "Publications by Varun Murali on robot perception, semantic mapping
       <a href="{{ site.data.profile.links[0].url }}" rel="noopener">Google Scholar</a>.</p>
   </header>
 
+  {%- comment -%} Year chart hidden for now; delete this comment wrapper to restore. {%- endcomment -%}
+  {%- comment -%}
   <figure class="year-chart" aria-label="Publications per year">
     <div class="bars">
       {%- for y in (first_year..last_year) -%}
@@ -45,6 +47,7 @@ description: "Publications by Varun Murali on robot perception, semantic mapping
       <span><i class="t-patent"></i>Patent / thesis</span>
     </figcaption>
   </figure>
+  {%- endcomment -%}
 
   <div class="filters" role="search">
     <label class="search">

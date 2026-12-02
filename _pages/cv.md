@@ -35,6 +35,6 @@ redirect_from:
 <ol class="cv-pubs" reversed>
 {%- assign pubs = site.publications | sort: "year" | reverse -%}
 {%- for p in pubs %}
-  <li>{{ p.authors | replace: site.data.profile.name, '<strong>Varun Murali</strong>' }}. <a href="{{ p.url | relative_url }}">{{ p.title }}</a>. <em>{{ p.venue }}</em>, {{ p.year }}.</li>
+  <li>{{ p.authors | replace: site.data.profile.name, '<strong>Varun Murali</strong>' }}. <a href="{{ p.url | relative_url }}">{{ p.title }}</a>. <em>{{ p.venue }}</em>, {{ p.year }}{% include acceptance.html pub=p style="cv" %}.</li>
 {%- endfor %}
 </ol>

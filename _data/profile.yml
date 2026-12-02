@@ -19,6 +19,7 @@ links:
 
 nav:
   - { title: "About",        url: "/" }
+  - { title: "Research",     url: "/research/" }
   - { title: "Publications", url: "/publications/" }
   - { title: "CV",           url: "/cv/" }
 

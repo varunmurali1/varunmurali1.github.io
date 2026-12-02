@@ -32,11 +32,14 @@ layout: default
   </div>
 </section>
 
+{%- comment -%} "At a glance" stats hidden for now; delete this comment wrapper to restore. {%- endcomment -%}
+{%- comment -%}
 <section class="wrap stats" aria-label="At a glance">
   <div class="stat"><strong>{{ site.publications | size }}</strong><span>publications</span></div>
   <div class="stat"><strong>{{ conf | plus: jour }}</strong><span>peer-reviewed papers</span></div>
   <div class="stat"><strong>{{ site.time | date: '%Y' | minus: first_year }}+</strong><span>years in robotics research</span></div>
 </section>
+{%- endcomment -%}
 
 <section class="wrap section about">
   <h2 class="section-title">About</h2>
@@ -54,6 +57,21 @@ layout: default
     </div>
     {% endfor %}
   </div>
+</section>
+
+<section class="wrap section">
+  <a class="group-banner reveal" href="{{ '/research/' | relative_url }}">
+    <span class="gb-text">
+      <span class="eyebrow">{{ site.data.research.group.short }} group · {{ site.data.research.group.name }}</span>
+      <strong>{{ site.data.research.group.headline }}</strong>
+      <span class="gb-thrusts">{% for t in site.data.research.thrusts %}<span class="tag t-{{ t.color }}">{{ t.n }} · {{ t.title }}</span>{% endfor %}</span>
+    </span>
+    <span class="gb-imgs" aria-hidden="true">
+      <img src="{{ '/images/research/atlas-navigator.webp' | relative_url }}" alt="" loading="lazy">
+      <img src="{{ '/images/research/spine-ht.webp' | relative_url }}" alt="" loading="lazy">
+    </span>
+    <span class="more">Explore our research {% include icon.html name="arrow" %}</span>
+  </a>
 </section>
 
 <section class="wrap section split">

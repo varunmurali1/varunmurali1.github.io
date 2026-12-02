@@ -1,0 +1,42 @@
+{%- comment -%} How each thrust feeds one part of the receding-horizon planner. {%- endcomment -%}
+{%- assign base = '/research/' | relative_url -%}
+<div class="planner">
+  <div class="pl-row">
+    <div class="pl-math" style="--c: var(--accent)">
+      <span class="pl-k">Plan</span>
+      <span class="math"><b>a</b><sup>*</sup><sub>i:i+H</sub> = arg max<sub>a</sub></span>
+    </div>
+    <span class="pl-arrow" aria-hidden="true">{% include icon.html name="arrow" %}</span>
+    <a class="pl-out" href="{{ base }}curate-context/" style="--c: var(--t-conference)">
+      <span class="pl-k">Thrust 3 · Online</span>
+      <strong>The planner pulls only what it needs</strong>
+      <span>The robot runs the first step of the plan, then replans.</span>
+    </a>
+  </div>
+  <div class="pl-row">
+    <div class="pl-math" style="--c: var(--t-journal)">
+      <span class="pl-k">Objective · over the map belief</span>
+      <span class="math">𝔼[ Σ<sub>k=i</sub><sup>i+H</sup> γ<sup>k−i</sup> R(s<sub>k</sub>, a<sub>k</sub>) | b<sub>k</sub> ]</span>
+      <span class="math sm">b<sub>k+1</sub> = τ(b<sub>k</sub>, a<sub>k</sub>, o<sub>k+1</sub>),&nbsp; a<sub>k</sub> ∈ 𝒜(b<sub>k</sub>)</span>
+    </div>
+    <span class="pl-arrow" aria-hidden="true">{% include icon.html name="arrow" %}</span>
+    <a class="pl-out" href="{{ base }}acquire-context/" style="--c: var(--t-journal)">
+      <span class="pl-k">Thrust 2 · Online</span>
+      <strong>The objective relies on the map</strong>
+      <span>Reward is scored on a language-embedded map.</span>
+    </a>
+  </div>
+  <div class="pl-row">
+    <div class="pl-math" style="--c: var(--t-preprint)">
+      <span class="pl-k">Constraint</span>
+      <span class="math">s.t.&nbsp; ρ<sup>φ</sup>(ξ<sub>i:i+H</sub>) ≥ 0</span>
+    </div>
+    <span class="pl-arrow" aria-hidden="true">{% include icon.html name="arrow" %}</span>
+    <a class="pl-out" href="{{ base }}learn-from-experience/" style="--c: var(--t-preprint)">
+      <span class="pl-k">Thrust 1 · Offline</span>
+      <strong>Constraints come from data</strong>
+      <span>STL rules mined from demonstrations.</span>
+    </a>
+  </div>
+  <p class="pl-src">Adapted from Ravichandran, Murali et al., ISRR 2026 (<a href="https://arxiv.org/abs/2609.30428">arXiv:2609.30428</a>) and Nukapotula, Murali et al., CoRL 2026 (<a href="https://arxiv.org/abs/2607.06724">arXiv:2607.06724</a>).</p>
+</div>

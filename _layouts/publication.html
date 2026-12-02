@@ -11,6 +11,7 @@ layout: default
     <h1>{{ page.title }}</h1>
     <p class="pub-authors">{{ page.authors | replace: me, me_html }}</p>
     <p class="pub-venue">{{ page.venue }}, {{ page.year }}</p>
+    <p class="pub-ar">{% include acceptance.html pub=page style="text" %}</p>
   </header>
   {% if page.image %}<img class="pub-hero" src="{{ page.image | relative_url }}" alt="">{% endif %}
   <p class="pub-links">

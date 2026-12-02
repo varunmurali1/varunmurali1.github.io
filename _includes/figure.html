@@ -1,0 +1,6 @@
+<figure class="fig">
+  <button class="fig-zoom" type="button" data-zoom="{{ include.src | relative_url }}" aria-label="Enlarge: {{ include.caption | strip_html | escape }}">
+    <img src="{{ include.src | relative_url }}" alt="{{ include.caption | strip_html | escape }}" loading="lazy"{% if include.pixelated %} class="px"{% endif %}>
+  </button>
+  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

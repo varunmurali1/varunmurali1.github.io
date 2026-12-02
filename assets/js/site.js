@@ -62,6 +62,34 @@
     }
   });
 
+  /* ---------- figure lightbox ---------- */
+  var lb = $('#lightbox');
+  if (lb && lb.showModal) {
+    var lbImg = $('img', lb), lbCap = $('.lb-cap', lb);
+    document.addEventListener('click', function (e) {
+      var z = e.target.closest('[data-zoom]');
+      if (!z) return;
+      var img = z.querySelector('img'), fig = z.closest('figure'), cap = fig && fig.querySelector('figcaption');
+      lbImg.src = z.getAttribute('data-zoom');
+      lbImg.className = img && img.classList.contains('px') ? 'px' : '';
+      lbCap.textContent = cap ? cap.textContent : (img ? img.alt : '');
+      lb.showModal();
+    });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+  }
+
+  /* ---------- thrust page: highlight current section ---------- */
+  var sideLinks = $$('.side-nav a');
+  if (sideLinks.length && 'IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        sideLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    $$('.project').forEach(function (p) { so.observe(p); });
+  }
+
   /* ---------- publications filter ---------- */
   var search = $('#pub-search');
   if (!search) return;

@@ -1,0 +1,66 @@
+---
+layout: default
+---
+{%- assign R = site.data.research -%}
+<section class="hero hero--research">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">{{ R.group.short }} group · Texas A&amp;M Electrical &amp; Computer Engineering</p>
+    <h1 class="r-title">{{ R.group.headline }}</h1>
+    <p class="r-group"><strong>{{ R.group.short }}</strong>: {{ R.group.name }} · PI <a href="{{ '/' | relative_url }}">{{ R.group.pi }}</a></p>
+    <p class="r-intro">{{ R.group.intro }}</p>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2 class="section-title">Research agenda: {{ R.group.agenda }}</h2>
+  <div class="thrusts">
+    {% for t in R.thrusts %}
+    {%- assign thumb = t.projects[0].figures[0].src | default: t.projects[0].steps[0].src -%}
+    <a class="thrust reveal t-{{ t.color }}" href="{{ '/research/' | append: t.id | append: '/' | relative_url }}">
+      <span class="thrust-img"><img src="{{ thumb | relative_url }}" alt="" loading="lazy"></span>
+      <span class="thrust-body">
+        <span class="pl-k">Thrust {{ t.n }} · {{ t.mode }}</span>
+        <strong class="thrust-title">{{ t.title }}</strong>
+        <span class="thrust-q">{{ t.question }}</span>
+        <span class="thrust-n">{{ t.projects | size }} projects</span>
+        <span class="more">Explore {% include icon.html name="arrow" %}</span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2 class="section-title">Each thrust feeds one part of the planner</h2>
+  <p class="prose">Our robots plan over a receding horizon, using a belief over a language-embedded map. Each thrust supplies one ingredient: what to optimize, which rules can't be broken, and what information the planner sees.</p>
+  {% include planner.html %}
+</section>
+
+<section class="wrap section">
+  <h2 class="section-title">Highlights</h2>
+  <div class="gallery">
+    {% for t in R.thrusts %}{% for p in t.projects %}
+      {%- assign img = p.figures[0].src | default: p.grid[0].src | default: p.steps[0].src -%}
+      {%- unless img -%}{%- continue -%}{%- endunless -%}
+      <a class="gal reveal" href="{{ '/research/' | append: t.id | append: '/#' | append: p.title | slugify | relative_url }}">
+        <img src="{{ img | relative_url }}" alt="" loading="lazy">
+        <span class="gal-cap"><span class="tag t-{{ t.color }}">Thrust {{ t.n }}</span>{{ p.title }}</span>
+      </a>
+    {% endfor %}{% endfor %}
+  </div>
+</section>
+
+<section class="wrap section cta-wrap">
+  <div class="cta">
+    <div>
+      <h2>Work with us</h2>
+      <p>We are always interested in collaborators, sponsors and motivated students working at the intersection of perception, planning and foundation models.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="mailto:{{ site.data.profile.email }}">{% include icon.html name="mail" %}Get in touch</a>
+      <a class="btn" href="{{ '/publications/' | relative_url }}">Publications {% include icon.html name="arrow" %}</a>
+    </div>
+  </div>
+</section>
+{% include lightbox.html %}
