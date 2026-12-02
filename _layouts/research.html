@@ -23,7 +23,7 @@ layout: default
         <span class="pl-k">Thrust {{ t.n }} · {{ t.mode }}</span>
         <strong class="thrust-title">{{ t.title }}</strong>
         <span class="thrust-q">{{ t.question }}</span>
-        <span class="thrust-n">{{ t.projects | size }} projects</span>
+        <span class="thrust-n">{{ t.projects | size }} project{% if t.projects.size != 1 %}s{% endif %}</span>
         <span class="more">Explore {% include icon.html name="arrow" %}</span>
       </span>
     </a>
