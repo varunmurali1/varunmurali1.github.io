@@ -1,0 +1,11 @@
+{%- comment -%} Usage: include news-list.html items=array [limit=n] {%- endcomment -%}
+{%- assign items = include.items | sort: "date" | reverse -%}
+{%- assign lim = include.limit | default: 1000 -%}
+<ol class="news">
+  {%- for n in items limit: lim %}
+  <li class="news-item">
+    <span class="news-meta"><time datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: "%b %Y" }}</time>{% if n.tag %}<span class="news-tag">{{ n.tag }}</span>{% endif %}</span>
+    <p>{% if n.link %}<a href="{% if n.link contains '://' %}{{ n.link }}{% else %}{{ n.link | relative_url }}{% endif %}">{% endif %}{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if n.link %}</a>{% endif %}</p>
+  </li>
+  {%- endfor %}
+</ol>

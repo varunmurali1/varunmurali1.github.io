@@ -1,0 +1,29 @@
+# News feed: newest first. Shown on the home page (latest 5) and on /news/.
+#   date: YYYY-MM-DD (only month and year are shown)
+#   tag:  short label, e.g. Paper, Talk, Award, Group, Service
+#   text: one sentence; Markdown links allowed
+#   link: optional URL for the whole item (site paths like /research/ are fine)
+
+- date: 2026-09-24
+  tag: Paper
+  text: "Our paper on actively resolving contextual uncertainty for underspecified tasks accepted to **ISRR 2026**."
+  link: /publication/2026-01-01-actively-resolving-contextual-uncertainty-for-underspecified-tasks-in-natural-language
+
+- date: 2026-09-04
+  tag: Paper
+  text: "**EvoPlan**, neuro-symbolic planning with spatio-temporal guarantees, accepted to **CoRL 2026**."
+  link: /publication/2026-01-01-evoplan-evolutionary-neuro-symbolic-robot-planning-with-spatio-temporal-guarantees
+
+- date: 2026-09-27
+  tag: Talk
+  text: "**SPINE-HT**, air-ground robot collaboration with generative AI, presented at **IROS 2026** in Pittsburgh."
+  link: /publication/2026-01-01-heterogeneous-robot-collaboration-in-unstructured-environments-with-grounded-generative-intelligence
+
+- date: 2025-05-19
+  tag: Service
+  text: "Co-organized the **ICRA 2025** workshop on autonomous robots for precision agriculture and forestry."
+
+- date: 2025-05-19
+  tag: Paper
+  text: "**SPINE**, online semantic planning from incomplete language instructions, presented at **ICRA 2025**."
+  link: /publication/2024-01-01-SPINE-Online-Semantic-Planning-for-Missions-with-Incomplete-Natural-Language-Specifications-in-Unstructured-Environments

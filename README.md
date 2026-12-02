@@ -8,6 +8,7 @@ Personal academic site, built with Jekyll on GitHub Pages (custom lightweight th
 | --- | --- |
 | Hero, links, research areas, timeline | `_data/profile.yml` |
 | FAST group research pages (thrusts, projects, figures, refs) | `_data/research.yml`, figures in `images/research/` |
+| News feed (home page shows the latest 5; all at `/news/`) | `_data/news.yml` |
 | Bio (home page body) | `_pages/about.md` |
 | CV | `_pages/cv.md` |
 | Publications (one file per paper) | `_publications/*.md` |
