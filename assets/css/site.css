@@ -45,6 +45,9 @@
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 80px; }
+/* large monitors: scale type and widen the column a little */
+@media (min-width: 1800px) { html { font-size: 112.5%; } :root { --wrap: 1280px; } }
+@media (min-width: 2400px) { html { font-size: 125%; } :root { --wrap: 1440px; } }
 body {
   margin: 0; background: var(--bg); color: var(--text);
   font: 400 1rem/1.65 var(--sans); font-feature-settings: "cv11", "ss01";
@@ -156,6 +159,8 @@ button { font: inherit; color: inherit; }
   width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%;
   box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--line), 0 24px 48px -20px rgb(80 0 0 / .45);
 }
+/* small uppercase labels are not prose: never justify them */
+.eyebrow, .pl-k, .news-meta, .tag, .fast-wm small { text-align: left; text-align-last: auto; }
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 600; color: var(--accent); margin-bottom: .6em; }
 .hero h1 { margin-bottom: .2em; }
 .hero-org { color: var(--muted); font-weight: 500; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -172,6 +177,7 @@ button { font: inherit; color: inherit; }
   .hero-photo { width: min(200px, 55vw); }
   .hero-org, .hero-actions, .social { justify-content: center; }
   .hero-tagline { margin-inline: auto; }
+  .hero-text .eyebrow { text-align: center; }
   .hero-actions .btn { flex: 1 1 220px; }
 }
 
@@ -210,7 +216,9 @@ button { font: inherit; color: inherit; }
 .prose h2 { margin-top: 1.8em; padding-bottom: .35em; border-bottom: 1px solid var(--line); font-size: 1.35rem; }
 .prose li::marker { color: var(--accent); }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .cards { grid-template-columns: 1fr; } }
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 22px; transition: transform .2s, box-shadow .2s, border-color .2s;
@@ -361,7 +369,8 @@ button { font: inherit; color: inherit; }
 .r-intro { max-width: 70ch; font-size: clamp(1.02rem, .4vw + .95rem, 1.15rem); }
 
 /* thrust cards */
-.thrusts { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+.thrusts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
 .thrust {
   display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line);
   border-top: 4px solid var(--c); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--text);
@@ -560,3 +569,14 @@ img.px { image-rendering: pixelated; }
 .fast-wm b { font: 700 2rem/1 var(--serif); letter-spacing: .04em; color: var(--text); }
 .fast-wm small { font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .hero--research .fast-logo { margin-bottom: 22px; }
+
+/* tablets: one card per row, image beside text, so three cards never leave an orphan */
+@media (max-width: 1000px) {
+  .thrusts { grid-template-columns: 1fr; }
+  .thrusts .thrust { flex-direction: row; }
+  .thrusts .thrust .thrust-img { flex: 0 0 42%; aspect-ratio: auto; min-height: 200px; border-bottom: 0; border-right: 1px solid var(--line); }
+}
+@media (max-width: 600px) {
+  .thrusts .thrust { flex-direction: column; }
+  .thrusts .thrust .thrust-img { flex: none; aspect-ratio: 16 / 9; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+}
