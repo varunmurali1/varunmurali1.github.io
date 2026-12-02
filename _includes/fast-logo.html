@@ -1,0 +1,16 @@
+{%- comment -%} FAST mark: an "F" drawn as a planned path (start waypoint, branch, goal arrow).
+Usage: include fast-logo.html [size=40] [wordmark=true] {%- endcomment -%}
+{%- assign sz = include.size | default: 40 -%}
+<span class="fast-logo{% if include.wordmark %} fast-logo--wm{% endif %}">
+  <svg class="fast-mark" width="{{ sz }}" height="{{ sz }}" viewBox="0 0 64 64" role="img" aria-label="FAST group logo">
+    <rect width="64" height="64" rx="14" class="fm-bg"/>
+    <g class="fm-fg" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 48V24q0-8 8-8h12"/><path d="M38 10.5l7 5.5-7 5.5"/><path d="M21 32h12"/>
+    </g>
+    <circle cx="21" cy="48" r="4.2" class="fm-dot"/>
+    <circle cx="36.5" cy="32" r="4.2" class="fm-ring" fill="none" stroke-width="3"/>
+  </svg>
+  {%- if include.wordmark %}
+  <span class="fast-wm"><b>FAST</b><small>{{ site.data.research.group.name }}</small></span>
+  {%- endif %}
+</span>

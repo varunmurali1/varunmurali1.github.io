@@ -5,9 +5,10 @@ layout: default
 <section class="hero hero--research">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="eyebrow">{{ R.group.short }} group · Texas A&amp;M Electrical &amp; Computer Engineering</p>
+    {% include fast-logo.html size=60 wordmark=true %}
+    <p class="eyebrow">Texas A&amp;M Electrical &amp; Computer Engineering</p>
     <h1 class="r-title">{{ R.group.headline }}</h1>
-    <p class="r-group"><strong>{{ R.group.short }}</strong>: {{ R.group.name }} · PI <a href="{{ '/' | relative_url }}">{{ R.group.pi }}</a></p>
+    <p class="r-group">Principal investigator: <a href="{{ '/' | relative_url }}">{{ R.group.pi }}</a></p>
     <p class="r-intro">{{ R.group.intro }}</p>
   </div>
 </section>

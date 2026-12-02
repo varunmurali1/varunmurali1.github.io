@@ -73,7 +73,7 @@ layout: default
 <section class="wrap section">
   <a class="group-banner reveal" href="{{ '/research/' | relative_url }}">
     <span class="gb-text">
-      <span class="eyebrow">{{ site.data.research.group.short }} group · {{ site.data.research.group.name }}</span>
+      <span class="gb-head">{% include fast-logo.html size=36 %}<span class="eyebrow">{{ site.data.research.group.short }} group · {{ site.data.research.group.name }}</span></span>
       <strong>{{ site.data.research.group.headline }}</strong>
       <span class="gb-thrusts">{% for t in site.data.research.thrusts %}<span class="tag t-{{ t.color }}">{{ t.n }} · {{ t.title }}</span>{% endfor %}</span>
     </span>

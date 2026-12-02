@@ -443,7 +443,8 @@ button { font: inherit; color: inherit; }
 }
 .group-banner:hover { color: var(--text); box-shadow: var(--shadow); transform: translateY(-2px); }
 .gb-text { display: flex; flex-direction: column; gap: 8px; }
-.gb-text strong { font: 600 clamp(1.3rem, 1.5vw + 1rem, 1.8rem)/1.2 var(--serif); }
+.gb-text strong { font: 600 clamp(1.3rem, 1.5vw + 1rem, 1.8rem)/1.2 var(--serif); text-align: left; text-wrap: balance; }
+.gb-head { display: flex; align-items: center; gap: 10px; }
 .gb-thrusts { display: flex; flex-wrap: wrap; gap: 6px; }
 .gb-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; grid-row: span 2; }
 .gb-imgs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
@@ -548,3 +549,14 @@ img.px { image-rendering: pixelated; }
   body { background: #fff; color: #000; }
   .pub, .card { box-shadow: none; break-inside: avoid; }
 }
+
+/* FAST logo */
+.fast-logo { display: inline-flex; align-items: center; gap: 14px; }
+.fast-mark { flex: none; display: block; }
+.fm-bg { fill: var(--accent); }
+.fm-fg, .fm-ring { stroke: var(--on-accent); }
+.fm-dot { fill: var(--on-accent); }
+.fast-wm { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+.fast-wm b { font: 700 2rem/1 var(--serif); letter-spacing: .04em; color: var(--text); }
+.fast-wm small { font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.hero--research .fast-logo { margin-bottom: 22px; }
