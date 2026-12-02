@@ -390,22 +390,20 @@ button { font: inherit; color: inherit; }
 }
 
 /* highlights gallery */
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(150px, 22vw, 240px); gap: 12px; }
-.gallery .gal { aspect-ratio: auto; }
-/* odd tile counts: widen the first tile so rows stay full */
-.gallery .gal:first-child:nth-last-child(5), .gallery .gal:first-child:nth-last-child(2) { grid-column: span 2; }
-@media (max-width: 700px) {
-  .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: clamp(130px, 38vw, 220px); }
-  .gallery .gal:first-child:nth-last-child(odd) { grid-column: span 2; }
+/* flex so a short last row centers instead of leaving a gap */
+.gallery { --cols: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.gallery .gal { flex: 0 0 calc((100% - (var(--cols) - 1) * 12px) / var(--cols)); }
+@media (max-width: 700px) { .gallery { --cols: 2; } }
+@media (max-width: 420px) { .gallery { --cols: 1; } }
+.gal {
+  display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; text-decoration: none; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line); transition: border-color .2s, box-shadow .2s;
 }
-.gal { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); }
-.gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.gal:hover img { transform: scale(1.06); }
-.gal-cap {
-  position: absolute; inset: auto 0 0 0; padding: 32px 12px 10px; color: #fff; font-size: .86rem; font-weight: 600; line-height: 1.3;
-  background: linear-gradient(transparent, rgb(0 0 0 / .78)); display: flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: left;
-}
-.gal-cap .tag { --c: #fff; background: rgb(255 255 255 / .18); }
+.gal:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); box-shadow: var(--shadow, 0 6px 20px rgb(0 0 0 / .08)); }
+.gal-img { display: block; height: clamp(150px, 17vw, 210px); padding: 10px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.gal img { width: 100%; height: 100%; object-fit: contain; border-radius: 6px; transition: transform .5s; }
+.gal:hover img { transform: scale(1.02); }
+.gal-cap { padding: 10px 12px 12px; font-size: .86rem; font-weight: 600; line-height: 1.3; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; text-align: left; }
 
 /* call to action */
 .cta-wrap { padding-bottom: 72px; }

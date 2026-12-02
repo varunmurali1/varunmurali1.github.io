@@ -44,7 +44,7 @@ layout: default
       {%- assign img = p.figures[0].src | default: p.grid[0].src | default: p.steps[0].src -%}
       {%- unless img -%}{%- continue -%}{%- endunless -%}
       <a class="gal reveal" href="{{ '/research/' | append: t.id | append: '/#' | append: p.title | slugify | relative_url }}">
-        <img src="{{ img | relative_url }}" alt="" loading="lazy">
+        <span class="gal-img"><img src="{{ img | relative_url }}" alt="" loading="lazy"></span>
         <span class="gal-cap"><span class="tag t-{{ t.color }}">Thrust {{ t.n }}</span>{{ p.title }}</span>
       </a>
     {% endfor %}{% endfor %}
